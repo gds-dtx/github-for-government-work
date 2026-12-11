@@ -1,12 +1,12 @@
-# 1. Cover alphagov and organise the guide by role
+# 2. Make the films in-page animations, not video files
 
 Date: 11 December 2026. Status: accepted.
 
 ## Context
-Questions in Slack and meetings came from people in both gds-dtx and alphagov, and from line managers and leavers as well as new joiners. The first version covered joining gds-dtx and moving a repository only. Leavers' access was found to persist after they left.
+Short films help people who prefer to watch. Video files are heavy in a repository, need re-rendering for every wording change, and need separate captions.
 
 ## Decision
-One page, organised by role, with gds-dtx and alphagov differences tagged inline. Other GDS organisations (govuk-one-login, govuk-pay) are pointed to their own manuals.
+Each film is a sequence of captioned scenes drawn from data in `index.html`. Films never play on their own, can be stepped through, and include the full text. Rendered video copies, if wanted, are kept outside the repository.
 
 ## Consequences
-The page stays short because each role sees only its own steps. Internal details of the enterprise configuration aren't published; the page points to internal sources by name only.
+Changing a film is a text edit. The words in a film are checked by the same page checks as the rest of the guide.
