@@ -1,12 +1,12 @@
-# 1. Cover alphagov and organise the guide by role
+# Requirements
 
-Date: 11 December 2026. Status: accepted.
-
-## Context
-Questions in Slack and meetings came from people in both gds-dtx and alphagov, and from line managers and leavers as well as new joiners. The first version covered joining gds-dtx and moving a repository only. Leavers' access was found to persist after they left.
-
-## Decision
-One page, organised by role, with gds-dtx and alphagov differences tagged inline. Other GDS organisations (govuk-one-login, govuk-pay) are pointed to their own manuals.
-
-## Consequences
-The page stays short because each role sees only its own steps. Internal details of the enterprise configuration aren't published; the page points to internal sources by name only.
+| ID | Requirement | Where met | Check |
+| --- | --- | --- | --- |
+| RQ1 | Steps for joiners, line managers, movers, leavers, maintainers and admins | Role tabs | R5 |
+| RQ2 | Covers gds-dtx and alphagov | Organisation cards, tagged steps | Review |
+| RQ3 | Plain English; jargon explained | Words explained | R5 (10+ terms) |
+| RQ4 | Every point traceable to a source | Sources, docs/sources.md | R6 |
+| RQ5 | No email addresses; contact by form | Footer, issue form | R1 |
+| RQ6 | No internal configuration detail in public | Whole page | R3 |
+| RQ7 | Accessible: keyboard tabs, captions, reduced motion, text alternative for films | Films, tabs | Manual QA |
+| RQ8 | Honest about what's not in force | What's changing | Review |
