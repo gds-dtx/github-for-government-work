@@ -1,12 +1,45 @@
-# 1. Cover alphagov and organise the guide by role
+#!/usr/bin/env python3
+"""Negative tests: each rule must fail on a page that breaks it."""
+import os
+import sys
+import unittest
 
-Date: 11 December 2026. Status: accepted.
+sys.path.insert(0, os.path.dirname(__file__))
+import check_page as c  # noqa: E402
 
-## Context
-Questions in Slack and meetings came from people in both gds-dtx and alphagov, and from line managers and leavers as well as new joiners. The first version covered joining gds-dtx and moving a repository only. Leavers' access was found to persist after they left.
+GOOD = ('<meta name="sources-checked" content="2099-01-01">'
+        '<button role="tab" aria-controls="p1"></button><div id="p1"></div>'
+        "<p>GitHub doesn't redirect a Pages site.</p>" + "<dt>x</dt>" * 10)
 
-## Decision
-One page, organised by role, with gds-dtx and alphagov differences tagged inline. Other GDS organisations (govuk-one-login, govuk-pay) are pointed to their own manuals.
 
-## Consequences
-The page stays short because each role sees only its own steps. Internal details of the enterprise configuration aren't published; the page points to internal sources by name only.
+class Negative(unittest.TestCase):
+    def fails(self, text, name="t.html"):
+        return c.check(name, text)
+
+    def test_good_page_passes(self):
+        self.assertEqual(self.fails(GOOD.replace("2099-01-01", __import__("datetime").date.today().isoformat())), [])
+
+    def test_email(self):
+        self.assertTrue(self.fails(GOOD + "team@example.gov.uk"))
+
+    def test_retired_name(self):
+        self.assertTrue(self.fails(GOOD + "OCDO"))
+
+    def test_internal_detail(self):
+        self.assertTrue(self.fails(GOOD + "OFFICIAL-SENSITIVE"))
+
+    def test_http(self):
+        self.assertTrue(self.fails(GOOD + '<a href="http://x.test">x</a>'))
+
+    def test_missing_panel(self):
+        self.assertTrue(self.fails(GOOD + '<button role="tab" aria-controls="nope"></button>'))
+
+    def test_stale_sources(self):
+        self.assertTrue(self.fails(GOOD.replace("2099-01-01", "2020-01-01")))
+
+    def test_pages_wording(self):
+        self.assertTrue(self.fails(GOOD.replace("doesn't redirect", "redirects")))
+
+
+if __name__ == "__main__":
+    unittest.main()
