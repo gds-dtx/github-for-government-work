@@ -1,18 +1,31 @@
-# GitHub for government work: a short guide
+# GitHub for government work: join, move and leave
 
-A one-page guide for colleagues: set up your GitHub account, join the gds-dtx organisation, and move a repository there from your own account.
+A plain-English guide to GitHub at GDS for new joiners, line managers, people changing team or leaving, repository maintainers and organisation admins. It covers the **gds-dtx** and **alphagov** organisations, and co-cddo while it's being retired.
 
 **Read it:** https://gds-dtx.github.io/github-for-government-work/
 
-It is a summary, not official policy. Every point links to its source, such as [the GDS Way: Use GitHub](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/use-github.html), GitHub's own documentation and the Service Manual. Where they differ, the sources win.
+It's a summary, not official policy. Every point comes from a listed source, such as [the GDS Way: Use GitHub](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/use-github.html), GitHub's own documentation and the Service Manual. Where they differ, the sources win.
 
-## Status
+## What's in it
 
-Maintained. The page is generated from a sourced rulebook, so it changes when the rules or sources change. The date each source was read is on the page.
+- Which organisation to join
+- What to do by role: joining, line manager, changing team, leaving, looking after repositories, organisation admin
+- Three short captioned films: joining, leaving well and moving a repository
+- Moving a repository, including the GitHub Pages address change
+- Where things live: GitHub, SharePoint, Jira, Confluence, Slack or Teams
+- Words explained, and what's changing
+
+## Keeping it right
+
+- Sources are re-checked at least every 90 days. The page warns readers after 90 days and the weekly check fails after 180.
+- `tools/check_page.py` runs on every pull request. `tools/test_check_page.py` proves each check fails when it should.
+- Changes are recorded in [CHANGELOG.md](CHANGELOG.md), decisions in [docs/decisions](docs/decisions), and sources in [docs/sources.md](docs/sources.md).
+
+Running cost: about 30 minutes a quarter to re-check sources, plus any issues raised.
 
 ## Suggest a change
 
-[Open an issue](../../issues/new) saying what is wrong or out of date, with a link to the source.
+[Use the form](../../issues/new/choose) to say what's wrong or out of date, with a link to the source.
 
 ## Licence
 

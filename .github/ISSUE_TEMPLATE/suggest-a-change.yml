@@ -1,0 +1,26 @@
+name: Suggest a change
+description: Something in the guide is wrong, unclear or out of date.
+title: "Change: "
+labels: [content]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which part of the guide?
+      placeholder: For example, "I'm leaving", step 3
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the source that supports this
+      description: The sources are the rules, so a link helps us check quickly.
+  - type: markdown
+    attributes:
+      value: Please don't include personal data, passwords, tokens or anything that isn't for a public page.

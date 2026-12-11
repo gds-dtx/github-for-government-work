@@ -1,0 +1,21 @@
+name: Page checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # weekly staleness check, Mondays
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Negative tests for the checks
+        run: python3 tools/test_check_page.py
+      - name: Check the guide
+        run: python3 tools/check_page.py index.html README.md
